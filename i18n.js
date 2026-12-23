@@ -6,4 +6,4 @@ const nodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.S
 const guide=document.querySelector('#guide pre');const guideTH=guide.textContent;const guideEN=guideTH.replace('# ภาพที่อัปโหลดเอง','# Your uploaded images');
 const ready=document.getElementById('console');const readyTH=ready.textContent;const readyEN='Ready • Press Run to execute Python';
 function setLanguage(value){language=value==='en'?'en':'th';document.documentElement.lang=language;document.getElementById('language').value=language;for(const [n,p] of nodes)n.nodeValue=tr(p[2]||p[0],p[1]);guide.textContent=tr(guideTH,guideEN);if([readyTH,readyEN].includes(ready.textContent))ready.textContent=tr(readyTH,readyEN);try{localStorage.setItem('teachcode-language',language)}catch(e){}}
-setLanguage(language);
+setLanguage("en"); document.getElementById("language").remove();
